@@ -4,6 +4,7 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 import base64
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from math import radians, cos
 
 class CourseRepository:
     """

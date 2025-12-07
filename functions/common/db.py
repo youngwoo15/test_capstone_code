@@ -17,13 +17,17 @@ if not firebase_admin._apps:
     if os.path.exists(local_key_path):
         # 로컬: 키 파일 사용
         cred = credentials.Certificate(local_key_path)
-        firebase_admin.initialize_app(cred)
+        firebase_admin.initialize_app(cred, {
+            'storageBucket': 'runners-high-capstone.firebasestorage.app'
+        })
         print(f"✅ 로컬 인증 모드: {local_key_path}")
     else:
         # 배포(Cloud): 자동 인증 사용
         # (서버에는 scripts 폴더를 안 올리거나, gitignore 처리했으므로 이쪽으로 빠짐)
         cred = credentials.ApplicationDefault()
-        firebase_admin.initialize_app(cred)
+        firebase_admin.initialize_app(cred, {
+            'storageBucket': 'runners-high-capstone.firebasestorage.app'
+        })
         print("☁️ 클라우드 인증 모드")
 
 db = firestore.client()
